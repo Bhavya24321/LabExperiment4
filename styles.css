@@ -1,0 +1,283 @@
+:root {
+  color-scheme: light;
+  --primary-color: #3858c8;
+  --bg-color: #f4f6fb;
+  --card-bg: #ffffff;
+  --text-color: #202944;
+  --muted-color: #65708a;
+  --border-color: #e1e6f0;
+  --shadow: 0 8px 24px rgb(34 48 85 / 8%);
+  --page-padding: clamp(1rem, 4vw, 3.5rem);
+  --transition: 220ms ease;
+}
+
+/* Switch the tokens when the checkbox is checked */
+body:has(#theme-toggle:checked) {
+  color-scheme: dark;
+  --primary-color: #a8baff;
+  --bg-color: #141927;
+  --card-bg: #1e2638;
+  --text-color: #edf1ff;
+  --muted-color: #b0bad1;
+  --border-color: #343e54;
+  --shadow: 0 8px 24px rgb(0 0 0 / 18%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-color);
+  color: var(--text-color);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.theme-checkbox {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.theme-checkbox:focus-visible + .dashboard .theme-button {
+  outline: 3px solid var(--primary-color);
+  outline-offset: 4px;
+}
+
+.dashboard {
+  width: min(1120px, 100%);
+  min-height: 100vh;
+  margin: auto;
+  padding: 0 var(--page-padding);
+}
+
+.topbar {
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--text-color);
+  font-weight: 750;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand-mark {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 11px;
+  background: var(--primary-color);
+  color: var(--card-bg);
+  font-weight: 800;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(0.75rem, 2vw, 1.75rem);
+}
+
+nav a,
+.card a {
+  color: var(--primary-color);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+nav a {
+  color: var(--muted-color);
+}
+
+nav a:hover,
+.card a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.theme-button {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--card-bg);
+  color: var(--text-color);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  transition: transform var(--transition), background-color var(--transition);
+}
+
+.theme-button:hover {
+  transform: translateY(-2px);
+}
+
+.theme-dark,
+body:has(#theme-toggle:checked) .theme-light {
+  display: none;
+}
+
+body:has(#theme-toggle:checked) .theme-dark {
+  display: inline;
+}
+
+.welcome {
+  padding: clamp(2.5rem, 7vw, 5rem) 0 2rem;
+}
+
+.eyebrow,
+.card-label {
+  color: var(--muted-color);
+  font-size: 0.76rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+}
+
+.welcome h1 {
+  margin: 0.45rem 0;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  letter-spacing: -0.04em;
+}
+
+.welcome > p:last-child {
+  margin-bottom: 0;
+  color: var(--muted-color);
+}
+
+/* Container query adapts the card layout to its available width */
+.dashboard-grid {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.card {
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 1.8rem);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+  animation: card-enter 500ms both;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+.card:nth-child(2) { animation-delay: 70ms; }
+.card:nth-child(3) { animation-delay: 140ms; }
+.card:nth-child(4) { animation-delay: 210ms; }
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgb(34 48 85 / 13%);
+}
+
+/* :has() highlights an announcement card based on its content */
+.card:has(.announcement-card),
+.announcement-card:has(.card-label) {
+  border-top: 4px solid #ed9b32;
+}
+
+.card-icon {
+  font-size: 1.7rem;
+}
+
+.card-label {
+  margin: 1rem 0 0.45rem;
+}
+
+.card h2 {
+  margin: 0 0 0.55rem;
+  font-size: 1.2rem;
+}
+
+.card > p:not(.card-label) {
+  min-height: 3em;
+  color: var(--muted-color);
+  line-height: 1.55;
+}
+
+.card a span {
+  display: inline-block;
+  transition: transform var(--transition);
+}
+
+.card a:hover span {
+  transform: translateX(4px);
+}
+
+@container (max-width: 600px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card > p:not(.card-label) {
+    min-height: 0;
+  }
+}
+
+footer {
+  padding: 2.5rem 0;
+  color: var(--muted-color);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 700px) {
+  .topbar {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 1rem 0;
+  }
+
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+    padding: 0.25rem 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

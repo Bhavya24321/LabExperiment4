@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Campus Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <input class="theme-checkbox" type="checkbox" id="theme-toggle">
+
+  <div class="dashboard">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Northstar University home">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>Northstar University</span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#events">Events</a>
+        <a href="#clubs">Clubs</a>
+        <a href="#services">Services</a>
+      </nav>
+
+      <label class="theme-button" for="theme-toggle">
+        <span class="theme-light">🌙 Dark mode</span>
+        <span class="theme-dark">☀️ Light mode</span>
+      </label>
+    </header>
+
+    <main id="home">
+      <section class="welcome">
+        <p class="eyebrow">MONDAY, OCTOBER 21</p>
+        <h1>Good morning, campus!</h1>
+        <p>Here’s what’s happening at Northstar today.</p>
+      </section>
+
+      <section class="dashboard-grid" aria-label="Campus updates">
+        <article class="card event-card" id="events">
+          <span class="card-icon" aria-hidden="true">📅</span>
+          <p class="card-label">CAMPUS EVENTS</p>
+          <h2>3 events today</h2>
+          <p>Join the sustainability fair at 12:30 PM in the quad.</p>
+          <a href="#">Explore events <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card club-card" id="clubs">
+          <span class="card-icon" aria-hidden="true">🎨</span>
+          <p class="card-label">STUDENT CLUBS</p>
+          <h2>Find your people</h2>
+          <p>Discover one of 28 clubs and groups on campus.</p>
+          <a href="#">Browse clubs <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card announcement-card">
+          <span class="card-icon" aria-hidden="true">📣</span>
+          <p class="card-label">ANNOUNCEMENTS</p>
+          <h2>Library hours updated</h2>
+          <p>The library is open until midnight during exam week.</p>
+          <a href="#">Read updates <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card service-card" id="services">
+          <span class="card-icon" aria-hidden="true">🚌</span>
+          <p class="card-label">CAMPUS SERVICES</p>
+          <h2>Shuttle arriving soon</h2>
+          <p>Next campus shuttle arrives at the east stop in 6 minutes.</p>
+          <a href="#">View services <span aria-hidden="true">→</span></a>
+        </article>
+      </section>
+    </main>
+
+    <footer>Northstar University · Your campus, at a glance.</footer>
+  </div>
+</body>
+</html>
